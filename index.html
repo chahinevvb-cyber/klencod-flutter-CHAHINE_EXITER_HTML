@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#020902"><title>CHAHINE EXITER</title>
+<style>
+:root{--green:#00f51b;--bg:#020702;--panel:#061006;--line:#0b9e1b;--dot:#00f51b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#082009,#010401 65%);color:#f4fff4;font-family:Arial,sans-serif;min-height:100vh}.top{height:62px;border-bottom:2px solid var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:var(--green);font-weight:800;font-size:clamp(15px,4vw,23px);text-shadow:0 0 10px #00ff2866}.status{font-size:14px;letter-spacing:1px}.wrap{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:14px 10px;max-width:850px;margin:auto}.side{display:flex;flex-direction:column;gap:12px}.tab{border:1px solid #087b19;background:#071407;color:#eaffea;border-radius:16px;padding:17px 8px;font-size:16px;font-weight:700;min-height:65px}.tab.active{background:var(--green);color:#001900;box-shadow:0 0 18px #00ff2944}.profile{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid var(--green);vertical-align:middle;margin-right:6px}.panel{border:2px solid var(--green);border-radius:24px;padding:15px 16px;min-height:76vh;box-shadow:0 0 14px #00ff1822;background:#020802e8}.heading{color:var(--green);font-size:20px;font-weight:800;border-bottom:1px solid #087b19;padding-bottom:10px;margin:0 0 12px}.item{display:flex;align-items:center;gap:14px;padding:11px 2px;font-size:19px;min-height:56px}.switch{width:52px;height:29px;border-radius:20px;background:#343b35;position:relative;flex:none;border:1px solid #526052}.switch:after{content:'';position:absolute;width:23px;height:23px;top:2px;left:2px;border-radius:50%;background:white;transition:.18s}.switch.on{background:var(--green)}.switch.on:after{left:25px;background:#fff}.radio{width:34px;height:34px;border-radius:50%;border:2px solid #263226;background:#111a12;flex:none}.radio.on{border:5px solid var(--green);box-shadow:0 0 8px #00ff2c}.hidden{display:none}.colorbox{display:flex;align-items:center;gap:14px;margin:15px 0;font-size:17px}.colorbox input{width:48px;height:38px;border:0;background:none}.action{display:block;width:100%;border:1px solid var(--green);border-radius:13px;background:#062009;color:#eaffea;padding:15px;margin-top:14px;font-size:17px;font-weight:800}.action.primary{background:var(--green);color:#001800}.hint{font-size:12px;color:#8da78d;line-height:1.5;margin-top:12px}.dot{position:fixed;left:50%;top:50%;width:12px;height:12px;border:2px solid var(--dot);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--dot);pointer-events:none;display:none;z-index:9999}.footer{color:#6e936e;font-size:11px;text-align:center;margin-top:16px}
+@media(min-width:600px){.wrap{grid-template-columns:180px 1fr;gap:20px;padding:20px}.tab{font-size:20px;padding:22px 10px}.item{font-size:23px;min-height:68px}.panel{padding:20px 24px}.heading{font-size:25px}}
+</style></head>
+<body><header class="top"><span>chahine EXITER</span><span class="status">ACTIVE</span></header>
+<div class="wrap"><nav class="side"><button class="tab active" id="settingsTab">☷ SETTINGS</button><div style="text-align:center;margin-top:8px"><img class="profile" src="profile.webp" alt="Profile"><div style="font-size:10px;color:#62d96c">@chahine.hubs</div></div></nav>
+<main class="panel" id="settingsPanel"><h2 class="heading">[ AIM SETTINGS ]</h2>
+<div class="item"><span class="switch" id="aimSwitch"></span><span>Auto Aim</span></div>
+<div class="item"><span class="switch" id="fovSwitch"></span><span>Show Aim Circle</span></div>
+<h2 class="heading" style="margin-top:18px">[ CUSTOMIZATION ]</h2>
+<div class="item"><span class="radio on"></span><span>Set a Color for Auto Aim</span></div>
+<div class="colorbox"><label for="aimColor">Circle color</label><input id="aimColor" type="color" value="#00f51b"><span id="colorText">#00F51B</span></div>
+<button class="action primary" id="launch">INSTANT TO FF</button>
+<p class="hint">Auto Aim here only displays a small visual circle. This HTML page cannot draw over other apps or keep the circle visible inside Free Fire. That requires a native Android overlay service and the system's “Display over other apps” permission.</p>
+<div class="footer">CHAHINE EXITER • VISUAL DEMO</div></main></div><div class="dot" id="aimDot"></div>
+<script>
+const aim=document.getElementById('aimSwitch'),fov=document.getElementById('fovSwitch'),dot=document.getElementById('aimDot'),color=document.getElementById('aimColor');
+function update(){let show=aim.classList.contains('on')||fov.classList.contains('on');dot.style.display=show?'block':'none';dot.style.borderColor=color.value;dot.style.boxShadow='0 0 8px '+color.value;document.documentElement.style.setProperty('--dot',color.value)}
+[aim,fov].forEach(x=>x.addEventListener('click',()=>{x.classList.toggle('on');update()}));color.addEventListener('input',()=>{document.getElementById('colorText').textContent=color.value.toUpperCase();update()});
+document.getElementById('launch').addEventListener('click',()=>{location.href='intent://#Intent;package=com.dts.freefireth;end'});
+</script></body></html>
